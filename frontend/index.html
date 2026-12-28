@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spawnfile Terrain Builder</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">S</div>
+    <div><strong>SPAWNFILE</strong><span> TERRAIN BUILDER</span></div>
+    <div class="top-status"><i></i> GEOSPATIAL WORKSPACE</div>
+  </header>
+  <main class="layout">
+    <aside class="panel">
+      <div class="eyebrow">GENERATION CONTROL</div>
+      <h1>Build a world tile.</h1>
+      <p class="muted">Combina cartografía Spawnfile, edificios Overture y elevación Terrarium en un modelo GLB.</p>
+      <label>Backend API URL</label>
+      <input id="api" type="url" placeholder="https://tu-api.onrender.com">
+      <div class="field-grid">
+        <div><label>Latitude</label><input id="lat" type="number" step="any" value="-33.0585277778"></div>
+        <div><label>Longitude</label><input id="lon" type="number" step="any" value="-71.5807500000"></div>
+      </div>
+      <label>XYZ Zoom <b id="zoomValue">14</b></label>
+      <input id="zoom" type="range" min="10" max="17" value="14">
+      <div class="range-hint"><span>Área grande</span><span>Más detalle</span></div>
+      <div class="sources">
+        <div><span class="dot green"></span><span>Spawnfile MVT</span><small>BASE MAP</small></div>
+        <div><span class="dot violet"></span><span>Overture Buildings</span><small>3D BUILDINGS</small></div>
+        <div><span class="dot blue"></span><span>Terrarium DEM</span><small>ELEVATION</small></div>
+      </div>
+      <button id="generate" class="primary">GENERAR GLB <span>↗</span></button>
+      <div id="status" class="status">Esperando configuración del backend.</div>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="actions">
+        <button id="view" disabled>VER GLB</button>
+        <button id="download" disabled>DESCARGAR</button>
+      </div>
+      <p class="fine">Esta versión genera un tile por trabajo. Las alturas de edificios inferidas se marcan como estimaciones.</p>
+    </aside>
+    <section class="viewport">
+      <div class="view-head"><span>3D VIEWPORT</span><span id="viewState">NO MODEL LOADED</span></div>
+      <div id="viewer">
+        <div class="empty">
+          <div class="cube">◇</div>
+          <strong>Viewport ready</strong>
+          <span>Genera un GLB para inspeccionar el modelo 3D.</span>
+        </div>
+      </div>
+      <div class="view-foot"><span>ORBIT · PAN · ZOOM</span><span>GLB / GLTF</span></div>
+    </section>
+  </main>
+  <script src="./config.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
